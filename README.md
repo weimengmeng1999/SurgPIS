@@ -134,11 +134,13 @@ RESUME=1 bash stage2.sh
 |---|---|---|---|
 | 1 | RN50 | [SurgPIS-Stage1-RN50](https://huggingface.co/oliviamw/SurgPIS-Stage1-RN50) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage1-RN50/resolve/main/surgpis_stage1_rn50.pth) |
 | 1 | DINO-B (DINOv2 ViT-B/14) | [SurgPIS-Stage1-DINOv2-Base](https://huggingface.co/oliviamw/SurgPIS-Stage1-DINOv2-Base) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage1-DINOv2-Base/resolve/main/surgpis_stage1_dinov2_base.pth) |
+| 1 | Swin-B | [SurgPIS-Stage1-SwinB](https://huggingface.co/oliviamw/SurgPIS-Stage1-SwinB) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage1-SwinB/resolve/main/surgpis_stage1_swinb.pth) |
 | 2 | RN50 Teacher | [SurgPIS-Stage2-RN50-Teacher](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Teacher) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Teacher/resolve/main/surgpis_stage2_rn50_teacher.pth) |
 | 2 | RN50 Student | [SurgPIS-Stage2-RN50-Student](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Student) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Student/resolve/main/surgpis_stage2_rn50_student.pth) |
 | 2 | DINO-B Teacher (DINOv2 ViT-B/14) | [SurgPIS-Stage2-DINOv2-Base-Teacher](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher/resolve/main/surgpis_stage2_dinov2_base_teacher.pth) |
+| 2 | Swin-B Student | [SurgPIS-Stage2-SwinB-Student](https://huggingface.co/oliviamw/SurgPIS-Stage2-SwinB-Student) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-SwinB-Student/resolve/main/surgpis_stage2_swinb_student.pth) |
 
-All releases contain standalone model weights only, without optimizer state. They use explicit tissue background (`NUM_CLASSES: 10`, plus the no-object output). Use `stage1_R50_pretrained.yaml` for the RN50 releases and `stage1_DINO_B.yaml` for the DINO-B releases. Both configuration files are under `configs/endovis/instance-part-segmentation/`.
+All releases contain standalone model weights only, without optimizer state. They use explicit tissue background (`NUM_CLASSES: 10`, plus the no-object output). Use `stage1_R50_pretrained.yaml` for the RN50 releases, `stage1_DINO_B.yaml` for the DINO-B releases, and `stage1_Swin_B.yaml` for the Swin-B releases. All three configuration files are under `configs/endovis/instance-part-segmentation/`.
 
 ### Continue training from Stage-1 weights
 
