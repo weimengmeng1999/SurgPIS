@@ -136,8 +136,9 @@ RESUME=1 bash stage2.sh
 | 1 | DINO-B (DINOv2 ViT-B/14) | [SurgPIS-Stage1-DINOv2-Base](https://huggingface.co/oliviamw/SurgPIS-Stage1-DINOv2-Base) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage1-DINOv2-Base/resolve/main/surgpis_stage1_dinov2_base.pth) |
 | 2 | RN50 Teacher | [SurgPIS-Stage2-RN50-Teacher](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Teacher) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Teacher/resolve/main/surgpis_stage2_rn50_teacher.pth) |
 | 2 | RN50 Student | [SurgPIS-Stage2-RN50-Student](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Student) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-RN50-Student/resolve/main/surgpis_stage2_rn50_student.pth) |
+| 2 | DINO-B Teacher (DINOv2 ViT-B/14) | [SurgPIS-Stage2-DINOv2-Base-Teacher](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher/resolve/main/surgpis_stage2_dinov2_base_teacher.pth) |
 
-All releases contain standalone model weights only, without optimizer state. They use explicit tissue background (`NUM_CLASSES: 10`, plus the no-object output). RN50 releases use `stage1_R50_pretrained.yaml`; DINO-B additionally requires `DinoV2BaseBackbone`. The evaluation helper below is specific to the released Stage-1 RN50 checkpoint.
+All releases contain standalone model weights only, without optimizer state. They use explicit tissue background (`NUM_CLASSES: 10`, plus the no-object output). Use `stage1_R50_pretrained.yaml` for the RN50 releases and `stage1_DINO_B.yaml` for the DINO-B releases. Both configuration files are under `configs/endovis/instance-part-segmentation/`.
 
 ### Continue training from Stage-1 weights
 
@@ -153,18 +154,29 @@ To train Stage 1 from scratch, follow the [Stage 1 training instructions](#stage
 
 ### Evaluate Stage-2 weights
 
-Use the Stage-2 RN50 Teacher or Student checkpoint from [Released model weights](#released-model-weights). Set the EndoVis dataset paths first. For PartPQ evaluation on both validation sets, run:
+Download a Stage-2 checkpoint from [Released model weights](#released-model-weights) and set the EndoVis dataset paths first. For RN50 PartPQ evaluation on both validation sets, run:
 
 ```bash
 python tools/audit_partpq_tapps.py \
   --reference tools/reference_tapps/evaluation_PartPQ.py \
+  --config-file configs/endovis/instance-part-segmentation/stage1_R50_pretrained.yaml \
   --checkpoint /path/to/surgpis_stage2_rn50_teacher.pth --model TEACHER --offsets 0 \
   --datasets endovis_inp_val endovis17_inp_val --output-dir output/stage2_partpq
 ```
 
 Use the Student checkpoint with `--model STUDENT` to evaluate that branch. EndoVis17 PartPQ requires its part annotations.
 
-Stage 1 stores its trained model under the `TEACHER` checkpoint slot; this is not an EMA teacher. Stage 2 stores both `TEACHER` and `STUDENT`.
+For the DINO-B Stage-2 Teacher weights, use the matching backbone configuration:
+
+```bash
+python tools/audit_partpq_tapps.py \
+  --config-file configs/endovis/instance-part-segmentation/stage1_DINO_B.yaml \
+  --reference tools/reference_tapps/evaluation_PartPQ.py \
+  --checkpoint /path/to/surgpis_stage2_dinov2_base_teacher.pth --model TEACHER --offsets 0 \
+  --datasets endovis_inp_val endovis17_inp_val --output-dir output/stage2_dinob_partpq
+```
+
+Training checkpoints store the Stage-1 model in the `TEACHER` slot (without EMA), while Stage-2 checkpoints store both `TEACHER` and `STUDENT`. The released weights contain only the selected model.
 
 ```bash
 python train_net.py --config-file configs/endovis/instance-part-segmentation/stage1_R50.yaml \
