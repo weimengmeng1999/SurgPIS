@@ -115,7 +115,7 @@ Outputs are `output/stage1_dino_b`, `output/stage2_dino_b`, `output/stage1_swin_
 NUM_GPUS=2 STAGE1_CHECKPOINT=output/stage1/model_final.pth bash stage2.sh
 ```
 
-The student and teacher both load the stage-1 trained weights. The teacher uses EMA with decay 0.9996 and no burn-in. Each step includes a supervised PIS batch; weak steps alternate IIS and PSS batches. Both weak streams also apply teacher PIS consistency losses.
+The student and teacher both load the stage-1 trained weights. 
 
 The default ResNet-50 configurations use 40,000 training steps and a total batch size of 16. You can override the settings at launch:
 
@@ -140,7 +140,7 @@ RESUME=1 bash stage2.sh
 | 2 | DINO-B Teacher (DINOv2 ViT-B/14) | [SurgPIS-Stage2-DINOv2-Base-Teacher](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-DINOv2-Base-Teacher/resolve/main/surgpis_stage2_dinov2_base_teacher.pth) |
 | 2 | Swin-B Student | [SurgPIS-Stage2-SwinB-Student](https://huggingface.co/oliviamw/SurgPIS-Stage2-SwinB-Student) | [Weights](https://huggingface.co/oliviamw/SurgPIS-Stage2-SwinB-Student/resolve/main/surgpis_stage2_swinb_student.pth) |
 
-All releases contain standalone model weights only, without optimizer state. They use explicit tissue background (`NUM_CLASSES: 10`, plus the no-object output). Use `stage1_R50_pretrained.yaml` for the RN50 releases, `stage1_DINO_B.yaml` for the DINO-B releases, and `stage1_Swin_B.yaml` for the Swin-B releases. All three configuration files are under `configs/endovis/instance-part-segmentation/`.
+All releases contain standalone model weights only, without optimizer state. Use `stage1_R50_pretrained.yaml` for the RN50 releases, `stage1_DINO_B.yaml` for the DINO-B releases, and `stage1_Swin_B.yaml` for the Swin-B releases. All three configuration files are under `configs/endovis/instance-part-segmentation/`.
 
 ### Continue training from Stage-1 weights
 
@@ -178,7 +178,7 @@ python tools/audit_partpq_tapps.py \
   --datasets endovis_inp_val endovis17_inp_val --output-dir output/stage2_dinob_partpq
 ```
 
-Training checkpoints store the Stage-1 model in the `TEACHER` slot (without EMA), while Stage-2 checkpoints store both `TEACHER` and `STUDENT`. The released weights contain only the selected model.
+Training checkpoints store the Stage-1 model in the `TEACHER` slot (without EMA), while Stage-2 checkpoints store both `TEACHER` and `STUDENT`.
 
 ```bash
 python train_net.py --config-file configs/endovis/instance-part-segmentation/stage1_R50.yaml \
@@ -195,7 +195,7 @@ python tools/audit_partpq_tapps.py \
   --datasets endovis_inp_val endovis17_inp_val --output-dir output/partpq
 ```
 
-EndoVis17 PartPQ evaluation additionally requires part annotations; IIS-only training does not. Do not use the legacy `-1` class offset for newly trained checkpoints. The ordinary dataset evaluators and TAPPS-adapted PartPQ are different metrics.
+EndoVis17 PartPQ evaluation additionally requires part annotations; IIS-only training does not.
 
 ## Repository structure
 
